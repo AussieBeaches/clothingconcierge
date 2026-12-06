@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clothing Concierge Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday service shop: calm, tidy, trustworthy
+   IDEA the dry cleaner's paper ticket: your order is a perforated tag that fills as you shop
+   PICTURE the live order ticket beside the service list, pinned while you browse
+   COLOUR brand navy #043965 fields, white ground, crisp sky #5fb6ff accent, ticket paper
+   TYPE Manrope 800 display + Inter text
+   LAYOUT laptop: services 2/3, ticket 1/3 sticky; phone: services then a slim sticky cart bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0c1a2a,#e8eef5);--mut:light-dark(#536273,#9fb0c2);--navy:#043965;--navy2:light-dark(#043965,#0a4b82);--sky:light-dark(#1f8ae0,#5fb6ff);--line:light-dark(#dde4ec,#22364b);--card:light-dark(#f4f7fb,#112233);--paper:light-dark(#fffdf7,#16283b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;padding:12px 18px;min-height:44px}
+.btn:hover{background:#0a4b82}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;color:#fff;text-decoration:none}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.top nav a{color:#cfe3f5;text-decoration:none;font-size:15px}
+.top nav a:hover{color:#fff}
+.cartlink{background:#fff;color:var(--navy)!important;border-radius:999px;padding:6px 14px;font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#shop"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 3a3 3 0 1 1 3 3c-1.4 0-3 1-3 2.6V10L28 20a2 2 0 0 1-1.2 3.6H3.2A2 2 0 0 1 2 20l13-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clothing Concierge</a>
+  <nav><a href="#how">How it works</a><a href="#area">Service area</a><a href="#shop">Prices</a><a class="cartlink" href="#cart">Order · <span id="navCount">0</span></a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:16ch;text-wrap:balance}
+.hero p{color:#cfe3f5;max-width:56ch;margin:12px 0 0;font-size:17px}
+.pc{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.pc input{font-size:16px;padding:11px 14px;border-radius:10px;border:0;width:210px;min-height:44px}
+.pc .btn{background:var(--sky);color:#04223d}
+#pcMsg{font-size:15px;color:#fff}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1>Dry cleaning and laundry, collected from your door</h1>
+  <p>Choose what needs cleaning and pay online. We'll text you to arrange a collection time. We cover Melbourne's bayside, from Beaumaris to Aspendale. Flat $15 collection and delivery, no minimum order.</p>
+  <form class="pc" id="pcForm"><label for="pcIn" class="sr" style="position:absolute;left:-9999px">Postcode or suburb</label><input id="pcIn" inputmode="text" placeholder="Postcode or suburb"><button class="btn" type="submit">Check my area</button><span id="pcMsg" role="status"></span></form>
+</div></section>
+
+<style>
+.steps{background:var(--navy2);color:#fff;padding-top:0}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-top:1px solid #ffffff2a}
+.steps li{padding:18px 16px 4px 0}
+.steps b{display:block;font:700 17px Manrope,sans-serif}
+.steps span{color:#cfe3f5;font-size:14px}
+.steps svg{display:block;margin-bottom:8px}
+@media(max-width:700px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band steps" id="how"><div class="wrap"><ol>
+  <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="20" height="17" rx="3" fill="none" stroke="#5fb6ff" stroke-width="2"/><path d="M9 12h10M9 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Build your order</b><span>Pick items and services below.</span></li>
+  <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#5fb6ff" stroke-width="2"/><path d="M14 8v6l4 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>We text you</b><span>To arrange a collection time.</span></li>
+  <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4a2.5 2.5 0 1 1 2.5 2.5c-1.2 0-2.5.8-2.5 2.2V10L25 19a1.6 1.6 0 0 1-1 3H4a1.6 1.6 0 0 1-1-3l11-9" fill="none" stroke="#5fb6ff" stroke-width="2" stroke-linejoin="round"/></svg><b>We clean it</b><span>Pressed, folded, ready to wear.</span></li>
+  <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l7 7L24 7" fill="none" stroke="#5fb6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Delivered back</b><span>Returned to your door a few days later.</span></li>
+</ol></div></section>
+
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,3vw,40px);align-items:start}
+.shop h2{font-size:clamp(26px,3vw,34px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.tab{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.items{display:grid;gap:0}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ph{width:72px;height:72px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative;padding:0;color:var(--ink)}
+.ph svg{width:46px;height:46px;fill:color-mix(in srgb,var(--sky) 20%,transparent);stroke:light-dark(#043965,#9fd0ff);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.ph img.cdn{position:absolute;inset:0}
+button.ph::after{content:'+';position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:600 16px/22px Inter,sans-serif;text-align:center}
+.phbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mut)}
+.link{border:0;background:none;color:var(--sky);font-weight:600;padding:10px 0;min-height:44px;text-decoration:underline}
+.it h3{font-size:17px;font-weight:700}
+.it p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.price{font-weight:600}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:20px}
+.qty button:hover{background:var(--card)}
+.qty output{width:30px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.sample{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:900px){.shop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.it{grid-template-columns:60px minmax(0,1fr) auto;gap:12px}.ph{width:60px;height:60px}.ph svg{width:38px;height:38px}.it .ph{grid-row:1/3}.it .price{grid-column:2;grid-row:2;margin-top:-6px}.it .qty{grid-row:1/3;grid-column:3}}
+</style>
+
+<style>
+.ticket{position:sticky;top:84px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 24px -18px #04396566;padding:0 0 18px}
+.ticket .hole{display:flex;justify-content:center;padding:14px 0 6px}
+.ticket .hole i{width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ticket header{padding:0 20px 12px;border-bottom:2px dashed var(--line)}
+.ticket h2{font-size:22px}
+.ticket .no{font-size:13px;color:var(--mut)}
+.lines{list-style:none;margin:0;padding:10px 20px;min-height:90px}
+.lines li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.lines .q{font-weight:700;color:var(--sky)}
+.lines .x{border:0;background:transparent;color:var(--mut);width:32px;height:32px;border-radius:6px;font-size:18px}
+.lines .x:hover{background:var(--card);color:var(--ink)}
+.empty{color:var(--mut);font-size:15px;padding:18px 0}
+.sum{padding:10px 20px 0;border-top:2px dashed var(--line);display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{font:800 22px Manrope,sans-serif;margin-top:6px}
+.hint{font-size:13px;color:var(--mut);padding:6px 20px 0}
+.ticket .btn{margin:14px 20px 0;width:calc(100% - 40px)}
+.bar{display:none}
+@media(max-width:900px){.ticket{position:static}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}.bar .btn{background:var(--sky);color:#04223d}body{padding-bottom:70px}}
+</style>
+<main class="band" id="shop"><div class="wrap shop">
+  <section aria-labelledby="pricesH">
+    <h2 id="pricesH">What needs cleaning?</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="items" id="items" role="tabpanel"></div>
+    <p class="sample">Please check your items have care labels. Items without care instructions are collected and cleaned at your own risk.</p>
+    <div class="phbar"><button class="link" id="phEdit" type="button">Try your own photos</button><button class="link" id="phReset" type="button" hidden>Clear my photos</button><span id="phTip" hidden>Click any picture to choose a photo from your computer. Photos stay in this browser only.</span></div>
+    <input type="file" id="phFile" accept="image/*" hidden>
+  </section>
+  <aside class="ticket" id="cart" aria-label="Your order">
+    <div class="hole"><i></i></div>
+    <header><h2>Your order</h2><div class="no">Ticket <span id="tNo"></span></div></header>
+    <ul class="lines" id="lines"></ul>
+    <div class="sum">
+      <div><span>Items</span><span class="nw" id="sSub">$0.00</span></div>
+      <div><span>Collection and delivery</span><span class="nw" id="sDel">$0.00</span></div>
+      <div class="tot"><span>Total</span><span class="nw" id="sTot">$0.00</span></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <button class="btn" id="goCheck" disabled>Checkout</button>
+  </aside>
+</div></main>
+<div class="bar" aria-hidden="false"><span><b id="barCount">0 items</b> · <span class="nw" id="barTot">$0.00</span></span><button class="btn" id="barGo" disabled>Checkout</button></div>
+
+<style>
+.area{background:var(--card)}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.area h2{font-size:clamp(26px,3vw,34px)}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.subs li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-weight:600}
+.subs span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media(max-width:700px){.area .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band area" id="area"><div class="wrap">
+  <div><h2>Where we collect</h2><p>We collect across Melbourne's bayside. After you order we'll text you to arrange a collection time. Flat $15 collection and delivery, no minimum order.</p></div>
+  <ul class="subs"><li>Cheltenham<span>3192</span></li><li>Beaumaris<span>3193</span></li><li>Mentone<span>3194</span></li><li>Parkdale, Mordialloc, Aspendale<span>3195</span></li></ul>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#cfe3f5;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:#fff}
+</style>
+<footer class="band foot"><div class="wrap"><span>© Clothing Concierge · Melbourne bayside</span><span><a href="https://www.clothingconcierge.com.au">clothingconcierge.com.au</a></span></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#02142699;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.ov.on{display:flex}
+.dlg{background:var(--bg);color:var(--ink);border-radius:14px;width:min(620px,100%);padding:24px clamp(16px,4vw,32px) 28px}
+.dlg h2{font-size:28px}
+.prog{display:flex;gap:6px;margin:14px 0 20px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--sky)}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-weight:600;font-size:15px}
+.fld input,.fld select,.fld textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:14px}
+.day,.win{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px;min-height:56px;text-align:center}
+.day b{display:block;font-size:18px}
+.day small,.win small{color:var(--mut);font-size:13px}
+.day[aria-pressed=true],.win[aria-pressed=true]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,transparent)}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.err{color:#d6334a;font-size:14px;min-height:20px}
+.acts{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rev{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;margin-bottom:14px}
+.rev div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.pay{border:1.5px dashed var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--mut)}
+.done{text-align:center;padding:10px 0}
+.done svg{margin:0 auto 10px;display:block}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgH"><div class="dlg" id="dlg"></div></div>
+
+<script>
+{
+const CATS=[
+ {id:'dc',name:'Dry cleaning',items:[
+  ['shirt','Shirt / blouse','Dry cleaned and pressed, returned on a hanger',8],
+  ['silkblouse','Silk blouse','Dry cleaned with care for silk',17],
+  ['silktop','Silk top','Dry cleaned with care for silk',20],
+  ['trou','Trousers / suit pants','Dry cleaned and pressed',18],
+  ['jacket','Suit jacket','Dry cleaned and pressed',18],
+  ['suit','Two-piece suit','Jacket and trousers, dry cleaned and pressed',35],
+  ['school','School blazer','Dry cleaning one school blazer',18],
+  ['dress','Dress','Dry cleaned and pressed',30],
+  ['skirt','Skirt (short)','Dry cleaned and pressed',17],
+  ['jumper','Jumper / pullover','Dry cleaned and folded',16],
+  ['coat','Coat','Dry cleaned and pressed',25]]},
+ {id:'ld',name:'Wash, dry & fold',items:[
+  ['laundry','Wash, dry and fold laundry','One load, up to 5 kg dry weight. Whites and colours are washed separately, so choose 2 loads for a mix. Not for doonas or pillows.',35]]},
+ {id:'hh',name:'Bedding',items:[
+  ['doonaQ','Doona / duvet, queen','Water washed and dried',55],
+  ['doonaK','Doona / duvet, king','Water washed and dried',60],
+  ['cover','Doona / duvet cover','Water washed, dried and folded (not pressed)',27],
+  ['padded','Padded doona / duvet cover','Water washed, dried and folded (not pressed)',30],
+  ['sheets','Flat or fitted sheet','Water washed, dried and folded (not pressed). Single to king.',12],
+  ['pcase','Pillow case','Water washed, dried and folded (not pressed)',2],
+  ['pillow','Pillow','Water washed and dried',17]]}
+];
+const CDN='https://156079633.cdn6.editmysite.com/uploads/1/5/6/0/156079633/';
+const PHOTO={silkblouse:'X2BNIDJ2VD3KXGJ2JUQFBURY.png',silktop:'DZH4P2VRBEYPMFWF2TL2WIWN.png',shirt:'2DTJCHWFCCPDQD77TAWKO64M.jpeg',pillow:'JOSA6QSZQFZCXAFKULKRGSSQ.png',doonaQ:'YSZK55OZVTYQ3RS7NAQT367J.png',doonaK:'YSZK55OZVTYQ3RS7NAQT367J.png',dress:'NM7HFAFXNVHISQEPWBD77GHJ.png',school:'EODZADK7U7TAZHUZIIE6IGRE.png',sheets:'JOSA6QSZQFZCXAFKULKRGSSQ.png',laundry:'5YET23G3TQD3NMCI3GF5IBKE.png',pcase:'JOSA6QSZQFZCXAFKULKRGSSQ.png',cover:'JOSA6QSZQFZCXAFKULKRGSSQ.png',padded:'JOSA6QSZQFZCXAFKULKRGSSQ.png',skirt:'RZCHW5YJHERMYL246E3MOAIA.png',suit:'BAU27YECJZIVZS55BWTJAJR6.jpeg',jumper:'GCK2S3M6KHSSIXNYG2QVQP6U.png',jacket:'2MALK4MQ3UADE4H5XQZKE4XT.jpeg',coat:'5SE56AIW3L4AUUO2UJP6ETOS.jpeg',trou:'JUFQRFSCY2Q2UZBTHUJA3XLP.png'};
+const IC={
+ shirt:'<path d="M17 7 7 12l3 8 4-2v23h20V18l4 2 3-8-10-5c-1 3-4 5-7 5s-6-2-7-5z"/><path d="M24 12v29" fill="none"/>',
+ trou:'<path d="M14 6h20l3 36H27l-3-24-3 24H11z"/><path d="M14 11h20" fill="none"/>',
+ jacket:'<path d="M17 6 8 11 6 42h15l3-20 3 20h15l-2-31-9-5-7 14z"/><path d="M24 20v22" fill="none"/>',
+ coat:'<path d="M17 4 8 9 5 45h16l3-25 3 25h16L40 9l-9-5-7 14z"/><path d="M24 18v27M20 30h-4M32 30h-4" fill="none"/>',
+ dress:'<path d="M19 6h10l-1 9 6 6 5 21H9l5-21 6-6z"/>',
+ skirt:'<path d="M15 9h18l6 31H9z"/><path d="M15 14h18" fill="none"/>',
+ knit:'<path d="M16 8 6 14l2 20 5-1v7h22v-7l5 1 2-20-10-6c-2 3-5 4-8 4s-6-1-8-4z"/><path d="M13 36h22" fill="none"/>',
+ bag:'<path d="M12 17h24l-2 25H14z"/><path d="M18 17c1-6 11-6 12 0" fill="none"/>',
+ doona:'<path d="M6 15h36v9H6zM8 24h32v9H8zM6 33h36v8H6z"/>',
+ pillow:'<path d="M8 14q16-6 32 0 4 10 0 20-16 6-32 0-4-10 0-20z"/><path d="M14 20q10 4 20 0" fill="none"/>'};
+const ICMAP={shirt:'shirt',silkblouse:'shirt',silktop:'shirt',trou:'trou',suit:'jacket',jacket:'jacket',school:'jacket',dress:'dress',skirt:'skirt',coat:'coat',jumper:'knit',laundry:'bag',doonaQ:'doona',doonaK:'doona',cover:'doona',padded:'doona',sheets:'doona',pcase:'pillow',pillow:'pillow'};
+let photos={},phEdit=false,phTarget=null;
+try{photos=JSON.parse(localStorage.getItem('cc-photos')||'{}')}catch(e){}
+const thumb=(id,n)=>{const svg=`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[ICMAP[id]]||IC.bag}</svg>`;const inner=photos[id]?`<img src="${esc(photos[id])}" alt="${esc(n)}">`:PHOTO[id]?svg+`<img class="cdn" src="${CDN+PHOTO[id]}?width=320&optimize=medium" alt="${esc(n)}" loading="lazy" onerror="this.remove()">`:svg;return phEdit?`<button class="ph" type="button" data-ph="${id}" aria-label="Choose a photo for ${esc(n)}">${inner}</button>`:`<span class="ph">${inner}</span>`};
+const AREA={'3192':'Cheltenham','3193':'Beaumaris','3194':'Mentone','3195':'Parkdale, Mordialloc or Aspendale'};
+const SUBS={cheltenham:'3192',beaumaris:'3193',mentone:'3194',parkdale:'3195',mordialloc:'3195',aspendale:'3195'};
+const DEL_FEE=15;
+const ITEMS={};CATS.forEach(c=>c.items.forEach(i=>ITEMS[i[0]]={id:i[0],name:i[1],desc:i[2],price:i[3]}));
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart={},cat='dc',ticketNo=String(Math.floor(1000+Math.random()*9000));
+try{const s=JSON.parse(localStorage.getItem('cc-cart')||'{}');for(const k in s)if(ITEMS[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem('cc-cart',JSON.stringify(cart))}catch(e){}};
+const totals=()=>{let sub=0,n=0;for(const k in cart){sub+=ITEMS[k].price*cart[k];n+=cart[k]}const del=n?DEL_FEE:0;return{sub,del,tot:sub+del,n}};
+
+function renderTabs(){
+ $('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" data-c="${c.id}" aria-selected="${c.id===cat}">${c.name}</button>`).join('');
+}
+function renderItems(){
+ const c=CATS.find(c=>c.id===cat);
+ $('#items').innerHTML=c.items.map(([id,n,d,p])=>`<div class="it">${thumb(id,n)}<div><h3>${n}</h3><p>${d}</p></div><span class="price nw">${money(p)}</span><div class="qty" role="group" aria-label="${n} quantity"><button data-d="-1" data-i="${id}" aria-label="Remove one ${n}">−</button><output>${cart[id]||0}</output><button data-d="1" data-i="${id}" aria-label="Add one ${n}">+</button></div></div>`).join('');
+}
+function renderCart(){
+ const t=totals(),keys=Object.keys(cart);
+ $('#lines').innerHTML=keys.length?keys.map(k=>`<li><span class="q">${cart[k]}×</span><span>${ITEMS[k].name}</span><span class="nw">${money(ITEMS[k].price*cart[k])}</span><button class="x" data-rm="${k}" aria-label="Remove ${ITEMS[k].name}">×</button></li>`).join(''):'<li class="empty">Nothing added yet. Choose items from the list.</li>';
+ $('#sSub').textContent=money(t.sub);$('#sDel').textContent=money(t.del);$('#sTot').textContent=money(t.tot);
+ $('#hint').textContent=t.n?'Flat $15 collection and delivery, no minimum order.':'';
+ $('#navCount').textContent=t.n;$('#barCount').textContent=t.n+(t.n===1?' item':' items');$('#barTot').textContent=money(t.tot);
+ $('#goCheck').disabled=$('#barGo').disabled=!t.n;
+ $('#tNo').textContent='CC-'+ticketNo;
+ save();
+}
+function setQty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];renderItems();renderCart()}
+
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderTabs();renderItems()});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)setQty(b.dataset.i,+b.dataset.d)});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){phTarget=b.dataset.ph;$('#phFile').value='';$('#phFile').click()}});
+$('#phEdit').onclick=()=>{phEdit=!phEdit;$('#phEdit').textContent=phEdit?'Done':'Try your own photos';$('#phTip').hidden=!phEdit;$('#phReset').hidden=!phEdit;renderItems()};
+$('#phReset').onclick=()=>{photos={};try{localStorage.removeItem('cc-photos')}catch(e){}renderItems()};
+$('#phFile').onchange=e=>{const f=e.target.files[0];if(!f||!phTarget)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const S=200,c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(S-w)/2,(S-h)/2,w,h);photos[phTarget]=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);try{localStorage.setItem('cc-photos',JSON.stringify(photos))}catch(err){}renderItems()};img.src=url};
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete cart[b.dataset.rm];renderItems();renderCart()}});
+
+function lookup(v){v=v.trim().toLowerCase();if(AREA[v])return v;return SUBS[v]||null}
+$('#pcForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#pcIn').value;if(!v.trim()){$('#pcMsg').textContent='';return}const k=lookup(v);$('#pcMsg').textContent=k?`Yes, we collect in ${AREA[k]} ${k}.`:`Sorry, we don't collect there yet. We cover 3192 to 3195.`;if(k){form.postcode=k;const sv=v.trim().toLowerCase();form.suburb=SUBS[sv]?sv.replace(/^./,c=>c.toUpperCase()):(k==='3195'?'':AREA[k])}});
+
+/* checkout */
+const form={street:'',suburb:'',postcode:'',notes:'',name:'',email:'',phone:''};
+let step=0;
+const prog=()=>`<div class="prog">${[0,1,2].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+function render(){
+ const d=$('#dlg');const t=totals();
+ if(step===0){d.innerHTML=`<h2 id="dlgH">Collection address</h2>${prog()}
+  <div class="fld"><label for="fStreet">Street address</label><input id="fStreet" autocomplete="street-address" value="${esc(form.street)}"></div>
+  <div class="row2"><div class="fld"><label for="fSuburb">Suburb</label><input id="fSuburb" autocomplete="address-level2" value="${esc(form.suburb)}"></div><div class="fld"><label for="fPc">Postcode</label><input id="fPc" inputmode="numeric" maxlength="4" autocomplete="postal-code" value="${esc(form.postcode)}"></div></div>
+  <p id="pcOk" role="status" style="font-size:14px;margin:-6px 0 12px;min-height:20px"></p>
+  <div class="fld"><label for="fNotes">Where should we collect from?</label><textarea id="fNotes" rows="2" placeholder="e.g. bag on the front porch">${esc(form.notes)}</textarea></div>
+  <div class="err" id="err"></div><div class="acts"><button class="btn alt" data-a="close">Back to shop</button><button class="btn" data-a="next">Your details</button></div>`;
+  const chk=()=>{const v=$('#fPc').value.trim(),m=$('#pcOk');if(v.length<4){m.textContent='';return}if(AREA[v]){m.style.color='var(--sky)';m.textContent='✓ We collect in '+AREA[v]+' '+v+'.';if(!$('#fSuburb').value.trim()&&v!=='3195')$('#fSuburb').value=AREA[v]}else{m.style.color='#d6334a';m.textContent="Sorry, we only collect in 3192 to 3195 at the moment."}};
+  $('#fPc').oninput=chk;$('#fSuburb').onblur=()=>{const k=lookup($('#fSuburb').value);if(k&&!$('#fPc').value.trim()){$('#fPc').value=k;chk()}};chk();
+ }else if(step===1){d.innerHTML=`<h2 id="dlgH">Your details</h2>${prog()}
+  <div class="fld"><label for="fName">Full name</label><input id="fName" autocomplete="name" value="${esc(form.name)}"></div>
+  <div class="fld"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" value="${esc(form.email)}"></div>
+  <div class="fld"><label for="fPhone">Mobile</label><input id="fPhone" type="tel" autocomplete="tel" value="${esc(form.phone)}" placeholder="04xx xxx xxx"></div>
+  <p style="font-size:14px;color:var(--mut);margin:-4px 0 10px">We'll text this number to arrange your collection time.</p>
+  <div class="err" id="err"></div><div class="acts"><button class="btn alt" data-a="back">Back</button><button class="btn" data-a="next">Review and pay</button></div>`;
+ }else if(step===2){d.innerHTML=`<h2 id="dlgH">Review and pay</h2>${prog()}
+  <div class="rev">${Object.keys(cart).map(k=>`<div><span>${cart[k]}× ${ITEMS[k].name}</span><span class="nw">${money(ITEMS[k].price*cart[k])}</span></div>`).join('')}
+  <div><span>Collection and delivery</span><span class="nw">${money(t.del)}</span></div>
+  <div style="font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Total</span><span class="nw">${money(t.tot)}</span></div></div>
+  <div class="rev"><div><span>Collection</span><span style="text-align:right">We'll text you to arrange a time</span></div><div><span>Address</span><span style="text-align:right">${esc(form.street)}, ${esc(form.suburb)} ${esc(form.postcode)}</span></div><div><span>Contact</span><span style="text-align:right">${esc(form.name)} · ${esc(form.phone)}</span></div></div>
+  <p style="font-size:14px;color:var(--mut);margin:0 0 14px">You pay now for the items listed. If our count at collection differs, we'll refund or charge the difference and text you first.</p>
+  <div class="pay">Card payment step. In the live site this opens a secure hosted checkout from the payment provider, so card details never touch your site. In this prototype it is simulated and no money moves.</div>
+  <div class="err" id="err"></div><div class="acts"><button class="btn alt" data-a="back">Back</button><button class="btn" data-a="pay">Pay ${money(t.tot)} (demo)</button></div>`;
+ }else{d.innerHTML=`<div class="done"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#043965"/><path d="M19 33l9 9 17-19" fill="none" stroke="#5fb6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="dlgH">Order confirmed</h2>
+  <p>Order <b>CC-${ticketNo}</b>. Payment received. We'll text ${esc(form.phone)} shortly to arrange your collection, and a receipt would go to ${esc(form.email)}.</p>
+  <button class="btn" data-a="new">Start a new order</button></div>`;}
+ const f=d.querySelector('input,select,button');if(f)f.focus();
+}
+function readStep(){
+ if(step===0){form.street=$('#fStreet').value.trim();form.suburb=$('#fSuburb').value.trim();form.postcode=$('#fPc').value.trim();form.notes=$('#fNotes').value.trim();if(!form.street)return'Enter the street address.';if(!form.suburb)return'Enter your suburb.';if(!/^\d{4}$/.test(form.postcode))return'Enter a 4-digit postcode.';if(!AREA[form.postcode])return'Sorry, we only collect in 3192 to 3195 at the moment.'}
+ if(step===1){form.name=$('#fName').value.trim();form.email=$('#fEmail').value.trim();form.phone=$('#fPhone').value.trim();if(!form.name)return'Enter your name.';if(!/^\S+@\S+\.\S+$/.test(form.email))return'Enter a valid email.';if(form.phone.replace(/\D/g,'').length<9)return'Enter a mobile number.'}
+ return'';
+}
+const open=()=>{step=0;$('#ov').classList.add('on');document.body.style.overflow='hidden';render()};
+const close=()=>{$('#ov').classList.remove('on');document.body.style.overflow=''};
+$('#goCheck').onclick=open;$('#barGo').onclick=open;
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){close();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close')close();
+ else if(a==='back'){step--;render()}
+ else if(a==='next'){const m=readStep();if(m){$('#err').textContent=m;return}step++;render()}
+ else if(a==='pay'){b.disabled=true;b.textContent='Processing…';setTimeout(()=>{step=3;render()},900)}
+ else if(a==='new'){cart={};ticketNo=String(Math.floor(1000+Math.random()*9000));close();renderItems();renderCart()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))close()});
+
+renderTabs();renderItems();renderCart();
+}
+</script>
+</body>
+</html>
