@@ -133,12 +133,10 @@ button.ph::after{content:'+';position:absolute;right:4px;bottom:4px;width:22px;h
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="items" id="items" role="tabpanel"></div>
     <p class="sample">Please check your items have care labels. Items without care instructions are collected and cleaned at your own risk.</p>
-    <div class="phbar"><button class="link" id="phEdit" type="button">Try your own photos</button><button class="link" id="phReset" type="button" hidden>Clear my photos</button><span id="phTip" hidden>Click any picture to choose a photo from your computer. Photos stay in this browser only.</span></div>
-    <input type="file" id="phFile" accept="image/*" hidden>
   </section>
   <aside class="ticket" id="cart" aria-label="Your order">
     <div class="hole"><i></i></div>
-    <header><h2>Your order</h2><div class="no">Ticket <span id="tNo"></span></div></header>
+    <header><h2>Your order</h2><div class="no">Clothing Concierge</div></header>
     <ul class="lines" id="lines"></ul>
     <div class="sum">
       <div><span>Items</span><span class="nw" id="sSub">$0.00</span></div>
@@ -202,32 +200,8 @@ button.ph::after{content:'+';position:absolute;right:4px;bottom:4px;width:22px;h
 
 <script>
 {
-const CATS=[
- {id:'dc',name:'Dry cleaning',items:[
-  ['shirt','Shirt / blouse','Dry cleaned and pressed, returned on a hanger',8],
-  ['silkblouse','Silk blouse','Dry cleaned with care for silk',17],
-  ['silktop','Silk top','Dry cleaned with care for silk',20],
-  ['trou','Trousers / suit pants','Dry cleaned and pressed',18],
-  ['jacket','Suit jacket','Dry cleaned and pressed',18],
-  ['suit','Two-piece suit','Jacket and trousers, dry cleaned and pressed',35],
-  ['school','School blazer','Dry cleaning one school blazer',18],
-  ['dress','Dress','Dry cleaned and pressed',30],
-  ['skirt','Skirt (short)','Dry cleaned and pressed',17],
-  ['jumper','Jumper / pullover','Dry cleaned and folded',16],
-  ['coat','Coat','Dry cleaned and pressed',25]]},
- {id:'ld',name:'Wash, dry & fold',items:[
-  ['laundry','Wash, dry and fold laundry','One load, up to 5 kg dry weight. Whites and colours are washed separately, so choose 2 loads for a mix. Not for doonas or pillows.',35]]},
- {id:'hh',name:'Bedding',items:[
-  ['doonaQ','Doona / duvet, queen','Water washed and dried',55],
-  ['doonaK','Doona / duvet, king','Water washed and dried',60],
-  ['cover','Doona / duvet cover','Water washed, dried and folded (not pressed)',27],
-  ['padded','Padded doona / duvet cover','Water washed, dried and folded (not pressed)',30],
-  ['sheets','Flat or fitted sheet','Water washed, dried and folded (not pressed). Single to king.',12],
-  ['pcase','Pillow case','Water washed, dried and folded (not pressed)',2],
-  ['pillow','Pillow','Water washed and dried',17]]}
-];
+let CATS=[],PHOTO={},DEL_FEE=15;
 const CDN='https://156079633.cdn6.editmysite.com/uploads/1/5/6/0/156079633/';
-const PHOTO={silkblouse:'X2BNIDJ2VD3KXGJ2JUQFBURY.png',silktop:'DZH4P2VRBEYPMFWF2TL2WIWN.png',shirt:'2DTJCHWFCCPDQD77TAWKO64M.jpeg',pillow:'JOSA6QSZQFZCXAFKULKRGSSQ.png',doonaQ:'YSZK55OZVTYQ3RS7NAQT367J.png',doonaK:'YSZK55OZVTYQ3RS7NAQT367J.png',dress:'NM7HFAFXNVHISQEPWBD77GHJ.png',school:'EODZADK7U7TAZHUZIIE6IGRE.png',sheets:'JOSA6QSZQFZCXAFKULKRGSSQ.png',laundry:'5YET23G3TQD3NMCI3GF5IBKE.png',pcase:'JOSA6QSZQFZCXAFKULKRGSSQ.png',cover:'JOSA6QSZQFZCXAFKULKRGSSQ.png',padded:'JOSA6QSZQFZCXAFKULKRGSSQ.png',skirt:'RZCHW5YJHERMYL246E3MOAIA.png',suit:'BAU27YECJZIVZS55BWTJAJR6.jpeg',jumper:'GCK2S3M6KHSSIXNYG2QVQP6U.png',jacket:'2MALK4MQ3UADE4H5XQZKE4XT.jpeg',coat:'5SE56AIW3L4AUUO2UJP6ETOS.jpeg',trou:'JUFQRFSCY2Q2UZBTHUJA3XLP.png'};
 const IC={
  shirt:'<path d="M17 7 7 12l3 8 4-2v23h20V18l4 2 3-8-10-5c-1 3-4 5-7 5s-6-2-7-5z"/><path d="M24 12v29" fill="none"/>',
  trou:'<path d="M14 6h20l3 36H27l-3-24-3 24H11z"/><path d="M14 11h20" fill="none"/>',
@@ -240,18 +214,14 @@ const IC={
  doona:'<path d="M6 15h36v9H6zM8 24h32v9H8zM6 33h36v8H6z"/>',
  pillow:'<path d="M8 14q16-6 32 0 4 10 0 20-16 6-32 0-4-10 0-20z"/><path d="M14 20q10 4 20 0" fill="none"/>'};
 const ICMAP={shirt:'shirt',silkblouse:'shirt',silktop:'shirt',trou:'trou',suit:'jacket',jacket:'jacket',school:'jacket',dress:'dress',skirt:'skirt',coat:'coat',jumper:'knit',laundry:'bag',doonaQ:'doona',doonaK:'doona',cover:'doona',padded:'doona',sheets:'doona',pcase:'pillow',pillow:'pillow'};
-let photos={},phEdit=false,phTarget=null;
-try{photos=JSON.parse(localStorage.getItem('cc-photos')||'{}')}catch(e){}
-const thumb=(id,n)=>{const svg=`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[ICMAP[id]]||IC.bag}</svg>`;const inner=photos[id]?`<img src="${esc(photos[id])}" alt="${esc(n)}">`:PHOTO[id]?svg+`<img class="cdn" src="${CDN+PHOTO[id]}?width=320&optimize=medium" alt="${esc(n)}" loading="lazy" onerror="this.remove()">`:svg;return phEdit?`<button class="ph" type="button" data-ph="${id}" aria-label="Choose a photo for ${esc(n)}">${inner}</button>`:`<span class="ph">${inner}</span>`};
+const thumb=(id,n)=>{const svg=`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[ICMAP[id]]||IC.bag}</svg>`;const inner=PHOTO[id]?svg+`<img class="cdn" src="${CDN+PHOTO[id]}?width=320&optimize=medium" alt="${esc(n)}" loading="lazy" onerror="this.remove()">`:svg;return `<span class="ph">${inner}</span>`};
 const AREA={'3192':'Cheltenham','3193':'Beaumaris','3194':'Mentone','3195':'Parkdale, Mordialloc or Aspendale'};
 const SUBS={cheltenham:'3192',beaumaris:'3193',mentone:'3194',parkdale:'3195',mordialloc:'3195',aspendale:'3195'};
-const DEL_FEE=15;
-const ITEMS={};CATS.forEach(c=>c.items.forEach(i=>ITEMS[i[0]]={id:i[0],name:i[1],desc:i[2],price:i[3]}));
+let ITEMS={};
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cart={},cat='dc',ticketNo=String(Math.floor(1000+Math.random()*9000));
-try{const s=JSON.parse(localStorage.getItem('cc-cart')||'{}');for(const k in s)if(ITEMS[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+let cart={},cat='dc';
 const save=()=>{try{localStorage.setItem('cc-cart',JSON.stringify(cart))}catch(e){}};
 const totals=()=>{let sub=0,n=0;for(const k in cart){sub+=ITEMS[k].price*cart[k];n+=cart[k]}const del=n?DEL_FEE:0;return{sub,del,tot:sub+del,n}};
 
@@ -260,26 +230,21 @@ function renderTabs(){
 }
 function renderItems(){
  const c=CATS.find(c=>c.id===cat);
- $('#items').innerHTML=c.items.map(([id,n,d,p])=>`<div class="it">${thumb(id,n)}<div><h3>${n}</h3><p>${d}</p></div><span class="price nw">${money(p)}</span><div class="qty" role="group" aria-label="${n} quantity"><button data-d="-1" data-i="${id}" aria-label="Remove one ${n}">−</button><output>${cart[id]||0}</output><button data-d="1" data-i="${id}" aria-label="Add one ${n}">+</button></div></div>`).join('');
+ $('#items').innerHTML=c.items.map(({id,name:n,desc:d,price:p})=>`<div class="it">${thumb(id,n)}<div><h3>${n}</h3><p>${d}</p></div><span class="price nw">${money(p)}</span><div class="qty" role="group" aria-label="${n} quantity"><button data-d="-1" data-i="${id}" aria-label="Remove one ${n}">−</button><output>${cart[id]||0}</output><button data-d="1" data-i="${id}" aria-label="Add one ${n}">+</button></div></div>`).join('');
 }
 function renderCart(){
  const t=totals(),keys=Object.keys(cart);
  $('#lines').innerHTML=keys.length?keys.map(k=>`<li><span class="q">${cart[k]}×</span><span>${ITEMS[k].name}</span><span class="nw">${money(ITEMS[k].price*cart[k])}</span><button class="x" data-rm="${k}" aria-label="Remove ${ITEMS[k].name}">×</button></li>`).join(''):'<li class="empty">Nothing added yet. Choose items from the list.</li>';
  $('#sSub').textContent=money(t.sub);$('#sDel').textContent=money(t.del);$('#sTot').textContent=money(t.tot);
- $('#hint').textContent=t.n?'Flat $15 collection and delivery, no minimum order.':'';
+ $('#hint').textContent=t.n?`Flat ${money(DEL_FEE)} collection and delivery, no minimum order.`:'';
  $('#navCount').textContent=t.n;$('#barCount').textContent=t.n+(t.n===1?' item':' items');$('#barTot').textContent=money(t.tot);
  $('#goCheck').disabled=$('#barGo').disabled=!t.n;
- $('#tNo').textContent='CC-'+ticketNo;
  save();
 }
 function setQty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];renderItems();renderCart()}
 
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderTabs();renderItems()});
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)setQty(b.dataset.i,+b.dataset.d)});
-$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){phTarget=b.dataset.ph;$('#phFile').value='';$('#phFile').click()}});
-$('#phEdit').onclick=()=>{phEdit=!phEdit;$('#phEdit').textContent=phEdit?'Done':'Try your own photos';$('#phTip').hidden=!phEdit;$('#phReset').hidden=!phEdit;renderItems()};
-$('#phReset').onclick=()=>{photos={};try{localStorage.removeItem('cc-photos')}catch(e){}renderItems()};
-$('#phFile').onchange=e=>{const f=e.target.files[0];if(!f||!phTarget)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const S=200,c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(S-w)/2,(S-h)/2,w,h);photos[phTarget]=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);try{localStorage.setItem('cc-photos',JSON.stringify(photos))}catch(err){}renderItems()};img.src=url};
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete cart[b.dataset.rm];renderItems();renderCart()}});
 
 function lookup(v){v=v.trim().toLowerCase();if(AREA[v])return v;return SUBS[v]||null}
@@ -287,7 +252,7 @@ $('#pcForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#pcIn')
 
 /* checkout */
 const form={street:'',suburb:'',postcode:'',notes:'',name:'',email:'',phone:''};
-let step=0;
+let step=0,done={};
 const prog=()=>`<div class="prog">${[0,1,2].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
 function render(){
  const d=$('#dlg');const t=totals();
@@ -311,10 +276,10 @@ function render(){
   <div style="font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>Total</span><span class="nw">${money(t.tot)}</span></div></div>
   <div class="rev"><div><span>Collection</span><span style="text-align:right">We'll text you to arrange a time</span></div><div><span>Address</span><span style="text-align:right">${esc(form.street)}, ${esc(form.suburb)} ${esc(form.postcode)}</span></div><div><span>Contact</span><span style="text-align:right">${esc(form.name)} · ${esc(form.phone)}</span></div></div>
   <p style="font-size:14px;color:var(--mut);margin:0 0 14px">You pay now for the items listed. If our count at collection differs, we'll refund or charge the difference and text you first.</p>
-  <div class="pay">Card payment step. In the live site this opens a secure hosted checkout from the payment provider, so card details never touch your site. In this prototype it is simulated and no money moves.</div>
-  <div class="err" id="err"></div><div class="acts"><button class="btn alt" data-a="back">Back</button><button class="btn" data-a="pay">Pay ${money(t.tot)} (demo)</button></div>`;
+  <div class="pay">You'll be taken to Stripe's secure checkout to pay by card. Your card details never touch our site.</div>
+  <div class="err" id="err"></div><div class="acts"><button class="btn alt" data-a="back">Back</button><button class="btn" data-a="pay">Pay ${money(t.tot)}</button></div>`;
  }else{d.innerHTML=`<div class="done"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#043965"/><path d="M19 33l9 9 17-19" fill="none" stroke="#5fb6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="dlgH">Order confirmed</h2>
-  <p>Order <b>CC-${ticketNo}</b>. Payment received. We'll text ${esc(form.phone)} shortly to arrange your collection, and a receipt would go to ${esc(form.email)}.</p>
+  <p>Order <b>${esc(done.ref)}</b>. We've received your payment of <b>${money(done.amount)}</b>. We'll text ${esc(done.phone||'you')} shortly to arrange your collection${done.email?`, and a receipt is on its way to ${esc(done.email)}`:''}.</p>
   <button class="btn" data-a="new">Start a new order</button></div>`;}
  const f=d.querySelector('input,select,button');if(f)f.focus();
 }
@@ -330,12 +295,24 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){close();return}cons
  if(a==='close')close();
  else if(a==='back'){step--;render()}
  else if(a==='next'){const m=readStep();if(m){$('#err').textContent=m;return}step++;render()}
- else if(a==='pay'){b.disabled=true;b.textContent='Processing…';setTimeout(()=>{step=3;render()},900)}
- else if(a==='new'){cart={};ticketNo=String(Math.floor(1000+Math.random()*9000));close();renderItems();renderCart()}
+ else if(a==='pay'){b.disabled=true;b.textContent='Opening secure checkout…';$('#err').textContent='';fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart,customer:form})}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(!ok||!j.url)throw new Error(j.error||'Checkout failed');location.href=j.url}).catch(err=>{b.disabled=false;b.textContent='Pay '+money(totals().tot);$('#err').textContent=err.message+' Please try again, or text us if it keeps happening.'})}
+ else if(a==='new'){close()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))close()});
 
-renderTabs();renderItems();renderCart();
+function showResult(){
+ const q=new URLSearchParams(location.search),id=q.get('paid');
+ if(q.has('cancelled')){history.replaceState(null,'',location.pathname);$('#hint').textContent='Payment cancelled. Your order is still here when you are ready.';return}
+ if(!id)return;
+ history.replaceState(null,'',location.pathname);
+ fetch('/api/session?id='+encodeURIComponent(id)).then(r=>r.json()).then(j=>{if(j.status!=='paid')return;done=j;cart={};renderItems();renderCart();step=3;$('#ov').classList.add('on');document.body.style.overflow='hidden';render()}).catch(()=>{});
+}
+fetch('/catalog.json').then(r=>r.json()).then(c=>{
+ CATS=c.categories;DEL_FEE=c.deliveryFee;
+ CATS.forEach(g=>g.items.forEach(i=>{ITEMS[i.id]=i;if(i.photo)PHOTO[i.id]=i.photo}));
+ try{const s=JSON.parse(localStorage.getItem('cc-cart')||'{}');for(const k in s)if(ITEMS[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+ renderTabs();renderItems();renderCart();showResult();
+}).catch(()=>{$('#items').innerHTML='<p class="empty">Sorry, the price list did not load. Please refresh the page.</p>'});
 }
 </script>
 </body>

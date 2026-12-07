@@ -1,0 +1,163 @@
+{
+ "currency": "aud",
+ "deliveryFee": 15,
+ "postcodes": {
+  "3192": "Cheltenham",
+  "3193": "Beaumaris",
+  "3194": "Mentone",
+  "3195": "Parkdale, Mordialloc or Aspendale"
+ },
+ "categories": [
+  {
+   "id": "dc",
+   "name": "Dry cleaning",
+   "items": [
+    {
+     "id": "shirt",
+     "name": "Shirt / blouse",
+     "desc": "Dry cleaned and pressed, returned on a hanger",
+     "price": 8,
+     "photo": "2DTJCHWFCCPDQD77TAWKO64M.jpeg"
+    },
+    {
+     "id": "silkblouse",
+     "name": "Silk blouse",
+     "desc": "Dry cleaned with care for silk",
+     "price": 17,
+     "photo": "X2BNIDJ2VD3KXGJ2JUQFBURY.png"
+    },
+    {
+     "id": "silktop",
+     "name": "Silk top",
+     "desc": "Dry cleaned with care for silk",
+     "price": 20,
+     "photo": "DZH4P2VRBEYPMFWF2TL2WIWN.png"
+    },
+    {
+     "id": "trou",
+     "name": "Trousers / suit pants",
+     "desc": "Dry cleaned and pressed",
+     "price": 18,
+     "photo": "JUFQRFSCY2Q2UZBTHUJA3XLP.png"
+    },
+    {
+     "id": "jacket",
+     "name": "Suit jacket",
+     "desc": "Dry cleaned and pressed",
+     "price": 18,
+     "photo": "2MALK4MQ3UADE4H5XQZKE4XT.jpeg"
+    },
+    {
+     "id": "suit",
+     "name": "Two-piece suit",
+     "desc": "Jacket and trousers, dry cleaned and pressed",
+     "price": 35,
+     "photo": "BAU27YECJZIVZS55BWTJAJR6.jpeg"
+    },
+    {
+     "id": "school",
+     "name": "School blazer",
+     "desc": "Dry cleaning one school blazer",
+     "price": 18,
+     "photo": "EODZADK7U7TAZHUZIIE6IGRE.png"
+    },
+    {
+     "id": "dress",
+     "name": "Dress",
+     "desc": "Dry cleaned and pressed",
+     "price": 30,
+     "photo": "NM7HFAFXNVHISQEPWBD77GHJ.png"
+    },
+    {
+     "id": "skirt",
+     "name": "Skirt (short)",
+     "desc": "Dry cleaned and pressed",
+     "price": 17,
+     "photo": "RZCHW5YJHERMYL246E3MOAIA.png"
+    },
+    {
+     "id": "jumper",
+     "name": "Jumper / pullover",
+     "desc": "Dry cleaned and folded",
+     "price": 16,
+     "photo": "GCK2S3M6KHSSIXNYG2QVQP6U.png"
+    },
+    {
+     "id": "coat",
+     "name": "Coat",
+     "desc": "Dry cleaned and pressed",
+     "price": 25,
+     "photo": "5SE56AIW3L4AUUO2UJP6ETOS.jpeg"
+    }
+   ]
+  },
+  {
+   "id": "ld",
+   "name": "Wash, dry & fold",
+   "items": [
+    {
+     "id": "laundry",
+     "name": "Wash, dry and fold laundry",
+     "desc": "One load, up to 5 kg dry weight. Whites and colours are washed separately, so choose 2 loads for a mix. Not for doonas or pillows.",
+     "price": 35,
+     "photo": "5YET23G3TQD3NMCI3GF5IBKE.png"
+    }
+   ]
+  },
+  {
+   "id": "hh",
+   "name": "Bedding",
+   "items": [
+    {
+     "id": "doonaQ",
+     "name": "Doona / duvet, queen",
+     "desc": "Water washed and dried",
+     "price": 55,
+     "photo": "YSZK55OZVTYQ3RS7NAQT367J.png"
+    },
+    {
+     "id": "doonaK",
+     "name": "Doona / duvet, king",
+     "desc": "Water washed and dried",
+     "price": 60,
+     "photo": "YSZK55OZVTYQ3RS7NAQT367J.png"
+    },
+    {
+     "id": "cover",
+     "name": "Doona / duvet cover",
+     "desc": "Water washed, dried and folded (not pressed)",
+     "price": 27,
+     "photo": "JOSA6QSZQFZCXAFKULKRGSSQ.png"
+    },
+    {
+     "id": "padded",
+     "name": "Padded doona / duvet cover",
+     "desc": "Water washed, dried and folded (not pressed)",
+     "price": 30,
+     "photo": "JOSA6QSZQFZCXAFKULKRGSSQ.png"
+    },
+    {
+     "id": "sheets",
+     "name": "Flat or fitted sheet",
+     "desc": "Water washed, dried and folded (not pressed). Single to king.",
+     "price": 12,
+     "photo": "JOSA6QSZQFZCXAFKULKRGSSQ.png"
+    },
+    {
+     "id": "pcase",
+     "name": "Pillow case",
+     "desc": "Water washed, dried and folded (not pressed)",
+     "price": 2,
+     "photo": "JOSA6QSZQFZCXAFKULKRGSSQ.png"
+    },
+    {
+     "id": "pillow",
+     "name": "Pillow",
+     "desc": "Water washed and dried",
+     "price": 17,
+     "photo": "JOSA6QSZQFZCXAFKULKRGSSQ.png"
+    }
+   ]
+  }
+ ]
+}
